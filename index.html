@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ตลาดหลักทรัพย์ฯ สัญจร เชียงใหม่ - BINGO JUMP+ เจ้า</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    /* ฟอนต์หลักของระบบใช้ Charm */
+    font-family: 'Charm', cursive, Arial, sans-serif;
+    overflow:hidden;
+    height:100vh;
+    color:#333;
+    /* เปลี่ยนมาใช้ภาพพื้นหลังตามที่แนบมา */
+    background-image: url('artworkSETJUMP+.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+.header{
+    height:118px;
+    padding:18px 34px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    z-index:5;
+}
+
+.set-line{font-size:38px;font-weight:700;color:#b55d38;line-height:1.2;}
+.city-line{font-size:58px;font-weight:700;color:#1e3a5f;line-height:1.1;}
+
+.main{
+    display:flex;
+    height:calc(100vh - 118px);
+    padding:0 34px 34px;
+    gap:28px;
+    position:relative;
+    z-index:2;
+}
+
+.sidebar{
+    width:330px;
+    border-radius:28px;
+    overflow:hidden;
+    background:rgba(255,255,255,0.85);
+    border:3px solid #e9c46a;
+    box-shadow:0 15px 35px rgba(181,93,56,0.1);
+    backdrop-filter:blur(6px);
+    display:flex;
+    flex-direction:column;
+}
+
+.out-header{
+    background:#b55d38;
+    color:#fff;
+    padding:16px;
+    text-align:center;
+    font-size:42px;
+    font-weight:700;
+}
+
+.out-list{
+    flex:1;
+    overflow-y:auto;
+    background:#ffffff;
+}
+
+/* ปรับเป็นฟอนต์ธรรมดาสำหรับรายการ Out List เพื่อให้อ่านง่าย */
+.out-item{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:12px 20px;
+    border-bottom:1px solid rgba(0,0,0,.05);
+    font-family: Arial, sans-serif;
+    font-size:26px;
+    font-weight:700;
+    color:#1e3a5f;
+}
+
+.out-number{
+    color:#d4a373;
+    min-width:52px;
+}
+
+.center{
+    flex:1;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border-radius:30px;
+}
+
+.track{
+    position:absolute;
+    inset:auto 0 0 0;
+    height:42%;
+    background:linear-gradient(rgba(212,163,115,.15) 2px,transparent 2px);
+    background-size:100% 54px;
+    opacity:.4;
+}
+
+.bars{
+    position:absolute;
+    bottom:80px;
+    right:70px;
+    display:flex;
+    align-items:flex-end;
+    gap:18px;
+    opacity:.15;
+}
+
+.bar{width:50px;background:#b55d38;}
+.bar:nth-child(1){height:90px;}
+.bar:nth-child(2){height:140px;}
+.bar:nth-child(3){height:115px;}
+.bar:nth-child(4){height:180px;}
+.bar:nth-child(5){height:260px;}
+.bar:nth-child(6){height:320px;}
+
+.arrow-line{
+    position:absolute;
+    left:6%;
+    bottom:18%;
+    width:60%;
+    height:6px;
+    background:linear-gradient(90deg,transparent,rgba(212,163,115,.3));
+    transform:rotate(-18deg);
+    border-radius:999px;
+}
+
+.board{
+    width:860px;
+    text-align:center;
+    position:relative;
+    z-index:5;
+}
+
+.theme-head{
+    font-size:58px;
+    font-weight:700;
+    line-height:1.2;
+    margin-bottom:22px;
+    color: #1e3a5f;
+    text-shadow:0 4px 12px rgba(0,0,0,.05);
+}
+
+.theme-head span{color:#b55d38;}
+
+.board-top{
+    display:inline-block;
+    background:#e9c46a;
+    color:#1e3a5f;
+    padding:8px 44px;
+    border-radius:999px;
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:18px;
+    box-shadow:0 8px 20px rgba(212,163,115,.2);
+}
+
+.word-box{
+    min-height:380px;
+    border-radius:36px;
+    background:#ffffff;
+    border:6px solid #e9c46a;
+    box-shadow:0 20px 50px rgba(181,93,56,.1), inset 0 0 20px rgba(0,0,0,.02);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding:24px;
+}
+
+.word-box::before{
+    content:"";
+    position:absolute;
+    inset:-40%;
+    background:radial-gradient(circle,rgba(233,196,106,.15),transparent 55%);
+    animation:shine 6s linear infinite;
+}
+
+@keyframes shine{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.stock-info{
+    position:relative;
+    z-index:3;
+    text-align:center;
+}
+
+/* ปรับเป็นฟอนต์ธรรมดาสำหรับตัวย่อภาษาอังกฤษในกล่องตามบรีฟล่าสุด */
+.word{
+    font-family: Arial, sans-serif;
+    color:#b55d38;
+    font-size:145px;
+    font-weight:900;
+    line-height: 1;
+    text-shadow:0 4px 0 #e9c46a, 0 10px 25px rgba(181,93,56,.15);
+}
+
+/* ปรับชื่องานบริษัทในกล่องเป็นฟอนต์ธรรมดา */
+.company-name{
+    font-family: Arial, sans-serif;
+    color:#1e3a5f;
+    font-size:32px;
+    font-weight:700;
+    margin-top:16px;
+    line-height:1.3;
+}
+
+/* ปรับคำอธิบายบริษัทในกล่องเป็นฟอนต์ธรรมดา */
+.company-desc{
+    font-family: Arial, sans-serif;
+    color:#666;
+    font-size:24px;
+    font-weight:700;
+    line-height:1.5;
+    margin-top:12px;
+    max-width:760px;
+}
+
+.pop{animation:pop .12s linear;}
+
+@keyframes pop{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.13);}
+    100%{transform:scale(1);}
+}
+
+.button-wrap{
+    margin-top:28px;
+    display:flex;
+    gap:22px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    padding:12px 86px;
+    border-radius:999px;
+    background:#b55d38;
+    color:#ffffff;
+    font-size:46px;
+    font-weight:700;
+    font-family: 'Charm', cursive;
+    cursor:pointer;
+    box-shadow:0 10px 0 #8e4222, 0 18px 35px rgba(181,93,56,.3);
+    transition:.15s;
+}
+
+button:hover{transform:translateY(-4px);}
+button:active{transform:translateY(2px);}
+button:disabled{opacity:.6;cursor:not-allowed;}
+
+.reset-btn{
+    background:#ffffff !important;
+    color:#b55d38 !important;
+    border: 3px solid #e9c46a !important;
+    box-shadow:0 10px 0 #e9c46a, 0 18px 35px rgba(212,163,115,.15) !important;
+}
+
+canvas{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:999;
+}
+
+@media(max-width:900px){
+    body{overflow:auto;}
+    .main{flex-direction:column;height:auto;}
+    .sidebar{width:100%;height:260px;}
+    .word{font-size:92px;}
+    .theme-head{font-size:42px;}
+    .company-name{font-size:24px;}
+    .company-desc{font-size:20px;}
+    button{font-size:34px;padding:8px 44px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="event-title">
+        <div class="set-line">ตลาดหลักทรัพย์ฯ สัญจร เชียงใหม่</div>
+        <div class="city-line">BINGO JUMP+ เจ้า</div>
+    </div>
+</div>
+
+<div class="main">
+
+    <div class="sidebar">
+        <div class="out-header">OUT LIST</div>
+        <div class="out-list" id="history"></div>
+    </div>
+
+    <div class="center">
+
+        <div class="track"></div>
+
+        <div class="bars">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <div class="arrow-line"></div>
+
+        <div class="board">
+
+            <div class="theme-head">
+                <span>งานเดียวครบ จบทุกการลงทุน</span>
+            </div>
+
+            <div class="board-top">
+                RANDOM STOCK PICKER
+            </div>
+
+            <div class="word-box">
+                <div class="stock-info">
+                    <div class="word" id="current">-</div>
+                    <div class="company-name" id="companyName"></div>
+                    <div class="company-desc" id="companyDesc"></div>
+                </div>
+            </div>
+
+            <div class="button-wrap">
+                <button onclick="draw()" id="btn">🎲 สุ่มคำ</button>
+                <button onclick="resetGame()" class="reset-btn">🔄 เริ่มใหม่</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const stocks = [
+{code:"AAV",name:"บริษัท เอเชีย เอวิเอชั่น จำกัด (มหาชน)",desc:"สายการบินราคาประหยัด Thai AirAsia"},
+{code:"ABM",name:"บริษัท เอเชีย ไบโอแมส จำกัด (มหาชน)",desc:"จัดหาและจำหน่ายเชื้อเพลิงชีวมวล เช่น กะลามะพร้าว ไม้สับ และแกลบ"},
+{code:"ADVICE",name:"บริษัท แอดไวซ์ ไอที อินฟินิท จำกัด (มหาชน)",desc:"ร้านค้าปลีกและส่งสินค้าไอที คอมพิวเตอร์ และสมาร์ทโฟน Advice"},
+{code:"ATLAS",name:"บริษัท แอตลาส เอ็นเนอยี จำกัด (มหาชน)",desc:"จำหน่ายก๊าซ LPG ภายใต้เครือ PTG"},
+{code:"ATP30",name:"บริษัท เอทีพี 30 จำกัด (มหาชน)",desc:"บริการรถรับส่งพนักงานในนิคมอุตสาหกรรม"},
+{code:"AURA",name:"บริษัท ออโรร่า ดีไซน์ จำกัด (มหาชน)",desc:"จำหน่ายทองรูปพรรณ เครื่องประดับ และสินเชื่อทองคำ"},
+{code:"BCH",name:"บริษัท บางกอก เชน ฮอสปิทอล จำกัด (มหาชน)",desc:"โรงพยาบาลเอกชนในเครือเกษมราษฎร์และเวิลด์เมดิคอล"},
+{code:"BCPG",name:"บริษัท บีซีพีจี จำกัด (มหาชน)",desc:"ผลิตและจำหน่ายไฟฟ้าจากพลังงานหมุนเวียน"},
+{code:"CFARM",name:"บริษัท ชูวิทย์ฟาร์ม (2019) จำกัด (มหาชน)",desc:"เพาะเลี้ยงและจำหน่ายสุกร"},
+{code:"ERW",name:"บริษัท ดิ เอราวัณ กรุ๊ป จำกัด (มหาชน)",desc:"ธุรกิจโรงแรมและการบริการ"},
+{code:"FM",name:"บริษัท ฟู้ดโมเม้นท์ จำกัด (มหาชน)",desc:"ผลิตและจำหน่ายผลิตภัณฑ์อาหารแปรรูป"},
+{code:"FSMART",name:"บริษัท ฟอร์ท สมาร์ท เซอร์วิส จำกัด (มหาชน)",desc:"ผู้ให้บริการตู้เติมเงินบุญเติมและบริการทางการเงิน"},
+{code:"HENG",name:"บริษัท เฮงลิสซิ่ง แอนด์ แคปปิตอล จำกัด (มหาชน)",desc:"ให้บริการสินเชื่อทะเบียนรถและสินเชื่อรายย่อย"},
+{code:"JMART",name:"บริษัท เจ มาร์ท กรุ๊ป โฮลดิ้งส์ จำกัด (มหาชน)",desc:"โฮลดิ้งคอมพานีด้านค้าปลีก การเงิน และเทคโนโลยี"},
+{code:"JMT",name:"บริษัท เจเอ็มที เน็ทเวอร์ค เซอร์วิสเซ็ส จำกัด (มหาชน)",desc:"บริหารหนี้ด้อยคุณภาพและติดตามหนี้"},
+{code:"JUBILE",name:"บริษัท ยูบิลลี่ เอ็นเตอร์ไพรส์ จำกัด (มหาชน)",desc:"จำหน่ายเครื่องประดับเพชรและจิวเวลรี่"},
+{code:"MAGURO",name:"บริษัท มากุโระ กรุ๊ป จำกัด (มหาชน)",desc:"ธุรกิจร้านอาหารญี่ปุ่นและร้านอาหารพรีเมียม"},
+{code:"MOONG",name:"บริษัท มุ่งพัฒนา อินเตอร์แนชชั่นแนล จำกัด (มหาชน)",desc:"ผลิตและจำหน่ายสินค้าแม่และเด็ก รวมถึงผลิตภัณฑ์สัตว์เลี้ยง"},
+{code:"MOSHI",name:"บริษัท โมชิ โมชิ รีเทล คอร์ปอเรชั่น จำกัด (มหาชน)",desc:"ร้านค้าปลีกสินค้าไลฟ์สไตล์และของใช้ในชีวิตประจำวัน"},
+{code:"MTC",name:"บริษัท เมืองไทย แคปปิตอล จำกัด (มหาชน)",desc:"ให้บริการสินเชื่อทะเบียนรถและสินเชื่อรายย่อย"},
+{code:"NEO",name:"บริษัท นีโอ คอร์ปอเรท จำกัด (มหาชน)",desc:"ผลิตและจำหน่ายสินค้าอุปโภคบริโภคภายในครัวเรือน"},
+{code:"NTF",name:"บริษัท เอ็นทีเอฟ อินเตอร์กรุ๊ป (ประเทศไทย) จำกัด (มหาชน)",desc:"จำหน่ายและส่งออกผลไม้สดและผลไม้แช่แข็ง"},
+{code:"ORN",name:"บริษัท อรสิริน โฮลดิ้ง จำกัด (มหาชน)",desc:"พัฒนาอสังหาริมทรัพย์ในภาคเหนือ"},
+{code:"PTT",name:"บริษัท ปตท. จำกัด (มหาชน)",desc:"ธุรกิจพลังงานครบวงจร น้ำมัน ก๊าซธรรมชาติ และการลงทุน"},
+{code:"PTTEP",name:"บริษัท ปตท. สำรวจและผลิตปิโตรเลียม จำกัด (มหาชน)",desc:"สำรวจ พัฒนา และผลิตปิโตรเลียมทั้งในและต่างประเทศ"},
+{code:"RT",name:"บริษัท ไร้ท์ทันเน็ลลิ่ง จำกัด (มหาชน)",desc:"รับเหมาก่อสร้างงานอุโมงค์และวิศวกรรมใต้ดิน"},
+{code:"SCL",name:"บริษัท เอส.ซี.แอล.มอเตอร์ พาร์ท จำกัด (มหาชน)",desc:"จำหน่ายอะไหล่รถยนต์และชิ้นส่วนยานยนต์"},
+{code:"SKIN",name:"บริษัท สกิน ลาบอราทอรี่ จำกัด (มหาชน)",desc:"พัฒนาและจำหน่ายผลิตภัณฑ์ความงามและสุขภาพ"},
+{code:"SNPS",name:"บริษัท สเปเชียลตี้ เนเชอรัล โปรดักส์ จำกัด (มหาชน)",desc:"ผลิตและจำหน่ายสารสกัดจากธรรมชาติ"},
+{code:"SPALI",name:"บริษัท ศุภาลัย จำกัด (มหาชน)",desc:"พัฒนาโครงการบ้านจัดสรร คอนโดมิเนียม และอสังหาริมทรัพย์"},
+{code:"SPRC",name:"บริษัท สตาร์ ปิโตรเลียม รีไฟน์นิ่ง จำกัด (มหาชน)",desc:"โรงกลั่นน้ำมันและผลิตภัณฑ์ปิโตรเลียม"},
+{code:"SUN",name:"บริษัท ซันสวีท จำกัด (มหาชน)",desc:"ผลิตและส่งออกข้าวโพดหวานแปรรูปและอาหารพร้อมรับประทาน"},
+{code:"THAI",name:"บริษัท การบินไทย จำกัด (มหาชน)",desc:"สายการบินแห่งชาติและธุรกิจการบิน"},
+{code:"TISCO",name:"บริษัท ทิสโก้ไฟแนนเชียลกรุ๊ป จำกัด (มหาชน)",desc:"ธุรกิจธนาคาร การลงทุน และบริหารสินทรัพย์"},
+{code:"TNP",name:"บริษัท ธนพิริยะ จำกัด (มหาชน)",desc:"ธุรกิจค้าปลีกสินค้าอุปโภคบริโภคในภาคเหนือ"},
+{code:"UAC",name:"บริษัท ยูเอซี โกลบอล จำกัด (มหาชน)",desc:"ธุรกิจพลังงาน เคมีภัณฑ์ และสาธารณูปโภค"},
+{code:"WARRIX",name:"บริษัท วอริกซ์ สปอร์ต จำกัด (มหาชน)",desc:"ผลิตและจำหน่ายชุดกีฬาและอุปกรณ์กีฬา"},
+{code:"WGE",name:"บริษัท เวล เกรด เอ็นจิเนียริ่ง จำกัด (มหาชน)",desc:"รับเหมาก่อสร้างอาคารและงานวิศวกรรม"},
+{code:"XO",name:"บริษัท เอ็กโซติค ฟู้ด จำกัด (มหาชน)",desc:"ผลิตและส่งออกซอส เครื่องปรุง และอาหารไทย"},
+{code:"ZIGA",name:"บริษัท ซิก้า อินโนเวชั่น จำกัด (มหาชน)",desc:"ผลิตและจำหน่ายท่อเหล็กและโครงสร้างเหล็ก"}
+];
+
+let remaining = [...stocks];
+let used = [];
+
+function draw(){
+    if(remaining.length === 0){
+        alert("หมดแล้วทุกบริษัท!");
+        return;
+    }
+
+    const btn = document.getElementById('btn');
+    const display = document.getElementById('current');
+    const companyName = document.getElementById('companyName');
+    const companyDesc = document.getElementById('companyDesc');
+
+    btn.disabled = true;
+    companyName.innerText = "";
+    companyDesc.innerText = "";
+
+    let spinCount = 0;
+
+    const spin = setInterval(()=>{
+        const randomStock = remaining[Math.floor(Math.random()*remaining.length)];
+        display.innerText = randomStock.code;
+
+        display.classList.remove('pop');
+        void display.offsetWidth;
+        display.classList.add('pop');
+
+        spinCount++;
+
+        if(spinCount > 24){
+            clearInterval(spin);
+
+            const index = Math.floor(Math.random()*remaining.length);
+            const picked = remaining.splice(index,1)[0];
+
+            used.push(picked);
+
+            display.innerText = picked.code;
+            companyName.innerText = picked.name;
+            companyDesc.innerText = picked.desc;
+
+            renderHistory();
+            launchConfetti();
+
+            btn.disabled = false;
+        }
+    },80);
+}
+
+function resetGame(){
+    remaining = [...stocks];
+    used = [];
+
+    document.getElementById('current').innerText = '-';
+    document.getElementById('companyName').innerText = '';
+    document.getElementById('companyDesc').innerText = '';
+    document.getElementById('history').innerHTML = '';
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces = [];
+
+    if(confettiAnimation){
+        cancelAnimationFrame(confettiAnimation);
+        confettiAnimation = null;
+    }
+
+    document.getElementById('btn').disabled = false;
+}
+
+function renderHistory(){
+    const history = document.getElementById('history');
+    history.innerHTML = used.map((w,i)=>`
+        <div class="out-item">
+            <div class="out-number">${String(i+1).padStart(2,'0')}</div>
+            <div>${w.code}</div>
+        </div>
+    `).join('');
+}
+
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+
+function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener('resize',resize);
+
+let pieces = [];
+let confettiAnimation = null;
+
+function launchConfetti(){
+    pieces = [];
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    if(confettiAnimation){
+        cancelAnimationFrame(confettiAnimation);
+        confettiAnimation = null;
+    }
+
+    for(let i=0;i<160;i++){
+        const colors = ["#b55d38","#e9c46a","#ffffff","#1e3a5f"];
+
+        pieces.push({
+            x:canvas.width/2,
+            y:canvas.height/2,
+            vx:(Math.random()-.5)*15,
+            vy:(Math.random()-.8)*15,
+            size:Math.random()*8+4,
+            life:70,
+            color:colors[Math.floor(Math.random()*colors.length)]
+        });
+    }
+
+    animateConfetti();
+}
+
+function animateConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    pieces.forEach(p=>{
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.life--;
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+    });
+
+    pieces = pieces.filter(p=>p.life>0);
+
+    if(pieces.length > 0){
+        confettiAnimation = requestAnimationFrame(animateConfetti);
+    }else{
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        confettiAnimation = null;
+    }
+}
+</script>
+
+</body>
+</html>
